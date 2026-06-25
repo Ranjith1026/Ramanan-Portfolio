@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Ramanan Mageswaran - Cloud DevOps Architect</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-primary: #0a0813;
+            --bg-secondary: #0f0d22;
+            --accent-purple: #9d4edd;
+            --accent-cyan: #00f5d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(25, 20, 50, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Resume Container */
+        .resume-page {
+            width: 100%;
+            max-width: 850px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 850px;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            background: var(--accent-purple);
+            border-color: var(--accent-purple);
+            transform: translateY(-2px);
+        }
+
+        .btn-action.btn-primary {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+            color: var(--bg-primary);
+            border: none;
+        }
+
+        .btn-action.btn-primary:hover {
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.4);
+        }
+
+        /* Header Styling */
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .header-left h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-left h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        .contact-item {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: color 0.2s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-item i {
+            color: var(--accent-cyan);
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Main Content Layout */
+        .resume-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .resume-section {
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 6px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Timeline Entries */
+        .timeline-entry {
+            margin-bottom: 25px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .timeline-title h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            margin-top: 2px;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* Sub-assignments details */
+        .assignment-block {
+            margin-top: 15px;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 2px solid rgba(0, 245, 212, 0.25);
+        }
+
+        .assignment-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .timeline-desc {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            padding-left: 20px;
+        }
+
+        .timeline-desc li {
+            margin-bottom: 6px;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skills-group h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: rgba(157, 78, 221, 0.12);
+            border: 1px solid rgba(157, 78, 221, 0.25);
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* Summary paragraph */
+        .summary-text {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Certifications & Education lists */
+        .cert-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 30px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .cert-item i {
+            color: var(--accent-cyan);
+            font-size: 12px;
+        }
+
+        .education-entry h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .education-entry p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* PRINT STYLESHEET OVERRIDE */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .resume-page {
+                border: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .header-left h1 {
+                background: none !important;
+                -webkit-text-fill-color: #000000 !important;
+                color: #000000 !important;
+            }
+
+            .header-left h2 {
+                color: #444444 !important;
+            }
+
+            .contact-info, .contact-item {
+                color: #333333 !important;
+            }
+
+            .contact-item i {
+                color: #111111 !important;
+            }
+
+            header {
+                border-bottom: 2px solid #cccccc !important;
+            }
+
+            .section-title {
+                color: #000000 !important;
+                border-bottom: 2px solid #333333 !important;
+            }
+
+            .timeline-title h3 {
+                color: #000000 !important;
+            }
+
+            .timeline-title h4 {
+                color: #444444 !important;
+            }
+
+            .timeline-date {
+                color: #333333 !important;
+                background: #f0f0f0 !important;
+                border: 1px solid #cccccc !important;
+            }
+
+            .assignment-title {
+                color: #000000 !important;
+                border-left: 2px solid #555555 !important;
+            }
+
+            .timeline-desc {
+                color: #222222 !important;
+            }
+
+            .skills-group h4 {
+                color: #333333 !important;
+            }
+
+            .skill-tag {
+                background: #f5f5f5 !important;
+                border: 1px solid #cccccc !important;
+                color: #000000 !important;
+            }
+
+            .summary-text {
+                color: #222222 !important;
+            }
+
+            .cert-item {
+                color: #222222 !important;
+            }
+
+            .cert-item i {
+                color: #111111 !important;
+            }
+
+            .education-entry h3 {
+                color: #000000 !important;
+            }
+
+            .education-entry p {
+                color: #333333 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+        <a href="index.html" class="btn-action"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+        <button class="btn-action btn-primary" onclick="window.print()"><i class="fas fa-print"></i> Print / Save PDF</button>
+    </div>
+
+    <!-- Resume Document -->
+    <div class="resume-page">
+        <header>
+            <div class="header-left">
+                <h1>Ramanan Mageswaran</h1>
+                <h2>Cloud DevOps Architect</h2>
+            </div>
+            
+            <div class="contact-info">
+                <span class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i> Columbus, Ohio, USA
+                </span>
+                <span class="contact-item">
+                    <i class="fas fa-phone"></i> +1 (614) 208-8122
+                </span>
+                <a href="mailto:ramanan023@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i> ramanan023@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/ramanan-mageswaran" target="_blank" class="contact-item">
+                    <i class="fab fa-linkedin"></i> linkedin.com/in/ramanan-mageswaran
+                </a>
+                <a href="https://github.com/ramanan023" target="_blank" class="contact-item">
+                    <i class="fab fa-github"></i> github.com/ramanan023
+                </a>
+            </div>
+        </header>
+
+        <div class="resume-content">
+            <!-- Professional Summary -->
+            <section class="resume-section">
+                <h3 class="section-title">Summary</h3>
+                <p class="summary-text">
+                    Cloud DevOps Architect with 12+ years of experience designing, automating, and scaling cloud infrastructure using AWS, Azure, Kubernetes, and Terraform. Expert in App modernization, CI/CD pipeline development, infrastructure automation, and secure enterprise deployments, consistently improving reliability, scalability, and operational efficiency.
+                </p>
+            </section>
+
+            <!-- Skills -->
+            <section class="resume-section">
+                <h3 class="section-title">Technical Skills</h3>
+                <div class="skills-grid">
+                    <div class="skills-group">
+                        <h4>Cloud & Containerization</h4>
+                        <div class="skills-list">
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">OCI</span>
+                            <span class="skill-tag">Azure</span>
+                            <span class="skill-tag">Kubernetes</span>
+                            <span class="skill-tag">OpenShift</span>
+                            <span class="skill-tag">Docker</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-group">
+                        <h4>IaC & Automation</h4>
+                        <div class="skills-list">
+                            <span class="skill-tag">Terraform</span>
+                            <span class="skill-tag">AWS CDK</span>
+                            <span class="skill-tag">CloudFormation</span>
+                            <span class="skill-tag">Ansible</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Bash</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-group">
+                        <h4>CI/CD & Deployments</h4>
+                        <div class="skills-list">
+                            <span class="skill-tag">GitHub Actions</span>
+                            <span class="skill-tag">Jenkins</span>
+                            <span class="skill-tag">Harness</span>
+                            <span class="skill-tag">Azure DevOps</span>
+                            <span class="skill-tag">ArgoCD</span>
+                        </div>
+                    </div>
+
+                    <div class="skills-group">
+                        <h4>Observability & Security</h4>
+                        <div class="skills-list">
+                            <span class="skill-tag">Prometheus</span>
+                            <span class="skill-tag">Grafana</span>
+                            <span class="skill-tag">New Relic</span>
+                            <span class="skill-tag">Splunk</span>
+                            <span class="skill-tag">Aqua Trivy</span>
+                            <span class="skill-tag">SonarQube</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section class="resume-section">
+                <h3 class="section-title">Work Experience</h3>
+                
+                <!-- Cognizant -->
+                <div class="timeline-entry">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>Senior Cloud Architect</h3>
+                            <h4>Cognizant (Ohio, USA)</h4>
+                        </div>
+                        <span class="timeline-date">November 2022 – Present</span>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="assignment-title">Assignment I – Large US Auto Insurance Provider</div>
+                        <ul class="timeline-desc">
+                            <li>Designed and deployed scalable AWS infrastructure using Terraform across EC2, S3, RDS, IAM, and Route 53, enabling automated provisioning and improving infrastructure consistency.</li>
+                            <li>Implemented end-to-end CI/CD pipelines using Jenkins, GitFlow, and GitHub, reducing deployment time by 40% and improving release frequency.</li>
+                            <li>Developed serverless architectures using AWS Lambda and CloudWatch, enabling event-driven workflows and reducing infrastructure operational costs by 30%.</li>
+                            <li>Built and managed containerized applications using Kubernetes, implementing automated deployments, service scaling, and container orchestration.</li>
+                            <li>Applied DevOps practices to integrate automation scripts, monitoring tools (CloudWatch/New Relic), and cross-team documentation to streamline development workflows.</li>
+                        </ul>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="assignment-title">Assignment II – Leading Energy & Utilities Company</div>
+                        <ul class="timeline-desc">
+                            <li>Architected and operated highly available Kubernetes platforms across Dev, Staging, Pre-Prod, and Production environments, enabling containerization and auto-scaling.</li>
+                            <li>Engineered secure Kubernetes infrastructure implementing RBAC, Network Policies, and container vulnerability scanning using Aqua Trivy, proactively remediating CVEs.</li>
+                            <li>Managed enterprise CI/CD pipelines in Azure DevOps for automated container builds, security scanning, and deployments using Blue-Green and Canary strategies, reducing deployment failures by 30%.</li>
+                            <li>Implemented Kubernetes backup and disaster recovery solutions using Velero and Cohesity, ensuring business continuity and achieving 99.9% workload recovery reliability.</li>
+                            <li>Developed Kubernetes architecture documentation, operational runbooks, and platform best practices to enable self-service deployment for engineering teams.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TCS -->
+                <div class="timeline-entry">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>Cloud Operations Engineer</h3>
+                            <h4>Tata Consultancy Services</h4>
+                        </div>
+                        <span class="timeline-date">March 2016 – November 2022</span>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="assignment-title">Assignment I – American Conglomerate</div>
+                        <ul class="timeline-desc">
+                            <li>Implemented end-to-end CI/CD pipelines using Jenkins, GitHub, and Maven to automate build, test, and deployment processes across multiple environments.</li>
+                            <li>Optimized Jenkins pipeline performance using parallel execution and dependency caching, reducing build time by 40%.</li>
+                            <li>Deployed and managed applications across on-premise and AWS environments (EC2, S3, Tomcat, JBoss) ensuring scalable, reliable, and secure application delivery.</li>
+                            <li>Integrated SonarQube for static code analysis and Nexus for artifact repository management, enabling secure dependency handling in CI/CD workflows.</li>
+                            <li>Managed Amazon EKS clusters including node groups, IAM roles, VPC networking, and security groups, successfully migrating legacy applications to Kubernetes.</li>
+                        </ul>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="assignment-title">Assignment II – Canadian International Bank</div>
+                        <ul class="timeline-desc">
+                            <li>Led migration and modernization of 20+ applications to AWS and Azure, implementing IaC using Terraform and CloudFormation, reducing provisioning time by 50%.</li>
+                            <li>Designed scalable, highly available, and secure cloud architectures leveraging Terraform modules and CloudFormation templates aligned with enterprise Target Architecture Designs (TAD).</li>
+                            <li>Developed reusable Terraform modules, remote state backends, and HashiCorp Vault integrations to enable secure, standardized, and automated infrastructure provisioning.</li>
+                            <li>Implemented cloud networking and security controls including AWS VPCs, Azure VNets, subnets, NSGs, route tables, and policy-based access.</li>
+                            <li>Automated application configuration and deployments using Ansible and Docker, improving deployment reliability and reducing manual configuration effort by 35%.</li>
+                        </ul>
+                    </div>
+
+                    <div class="assignment-block">
+                        <div class="assignment-title">Assignment III – Caribbean International Bank</div>
+                        <ul class="timeline-desc">
+                            <li>Provided Linux system administration and production support for mission-critical infrastructure in PCI-DSS compliant environments, ensuring stable operations.</li>
+                            <li>Tuned Linux servers and automated patch management for payment applications (VISA, Mastercard), improving system performance by 30% and reducing vulnerabilities.</li>
+                            <li>Configured and maintained non-production AWS infrastructure (EC2, networking, storage) to support application testing, reducing environment setup time by 40%.</li>
+                            <li>Deployed and administered Java applications on Apache Tomcat and JBoss, managing application migrations and server configurations.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Randstad -->
+                <div class="timeline-entry">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <h3>System Administrator</h3>
+                            <h4>Randstad India Ltd</h4>
+                        </div>
+                        <span class="timeline-date">July 2014 – February 2016</span>
+                    </div>
+                    <ul class="timeline-desc">
+                        <li>Provided L1 Linux system administration support, resolving incidents within SLA through effective troubleshooting and monitoring.</li>
+                        <li>Monitored server performance (CPU, disk) and performed package administration; escalated issues to L2 teams when required.</li>
+                        <li>Delivered functional support for Oracle Sales applications, including ticket routing and resolution using Oracle tools.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="resume-section">
+                <h3 class="section-title">Certifications</h3>
+                <div class="cert-list">
+                    <div class="cert-item"><i class="fas fa-certificate"></i> Certified Kubernetes Administrator (CKA)</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> AWS Certified Solutions Architect - Professional</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> AWS Certified Solutions Architect - Associate</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> Microsoft Certified: Azure Administrator (AZ-104)</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> Red Hat Certified Engineer (RHCE)</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> OCI Kubernetes Engine Specialist (OKE)</div>
+                    <div class="cert-item"><i class="fas fa-certificate"></i> AWS Well Architected Proficient</div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="resume-section">
+                <h3 class="section-title">Education</h3>
+                <div class="education-entry">
+                    <h3>Bachelor of Engineering – Electrical and Electronics Engineering</h3>
+                    <p>M.A.M. College of Engineering and Technology / Anna University, Chennai, India | 2009 - 2013</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+</html>
